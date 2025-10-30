@@ -1,0 +1,56 @@
+{
+  "info": {
+    "name": "Ecologistics Envios",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List envios",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8081/envios",
+          "protocol": "http",
+          "host": ["127","0","0","1"],
+          "port": "8081",
+          "path": ["envios"]
+        }
+      }
+    },
+    {
+      "name": "Get envio by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8081/envios/001",
+          "protocol": "http",
+          "host": ["127","0","0","1"],
+          "port": "8081",
+          "path": ["envios","001"]
+        }
+      }
+    },
+    {
+      "name": "Create envio",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"id\": \"004\", \"cliente\": \"Ana\", \"direccion\": \"Calle 1\", \"estado\": \"Pendiente\" }"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8081/envios",
+          "protocol": "http",
+          "host": ["127","0","0","1"],
+          "port": "8081",
+          "path": ["envios"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+com\ecologistics\controller\EnvioController.class
+com\ecologistics\model\Envio.class
+com\ecologistics\Application.class
+com\ecologistics\service\EnvioService.class
+com\ecologistics\App.class

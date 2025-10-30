@@ -1,0 +1,69 @@
+openapi: 3.0.3
+info:
+  title: Ecologistics - Envios API
+  version: 1.0.0
+paths:
+  /envios:
+    get:
+      summary: Lista todos los envíos
+      responses:
+        '200':
+          description: Lista de envíos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Envio'
+    post:
+      summary: Crea un nuevo envío
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Envio'
+      responses:
+        '200':
+          description: Envío creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envio'
+  /envios/{id}:
+    get:
+      summary: Obtiene un envío por id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Envío encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envio'
+        '404':
+          description: No encontrado
+
+components:
+  schemas:
+    Envio:
+      type: object
+      properties:
+        id:
+          type: string
+        cliente:
+          type: string
+        direccion:
+          type: string
+        estado:
+          type: string
+      required:
+        - id
+        - cliente
+        - direccion
+        - estado
